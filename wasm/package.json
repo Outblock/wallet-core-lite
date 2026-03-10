@@ -1,5 +1,5 @@
 {
-  "name": "wallet-core-lite",
+  "name": "@outblock/wallet-core-lite",
   "version": "0.1.0",
   "description": "Slim wallet-core WASM (BTC/ETH/SOL only) - signing and address derivation",
   "main": "dist/index.js",
