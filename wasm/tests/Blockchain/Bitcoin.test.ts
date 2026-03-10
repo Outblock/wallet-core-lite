@@ -10,7 +10,7 @@ import Long = require("long");
 describe("Bitcoin", () => {
   it("test Bitcoin SigningInput / SigningOutput", () => {
     assert.isNotNull(TW.Bitcoin.Proto.SigningInput);
-    assert.isNotNull(TW.Binance.Proto.SigningOutput);
+    assert.isNotNull(TW.Bitcoin.Proto.SigningOutput);
   });
 
   // Transfer from P2TR to P2WPKH address.

@@ -1,7 +1,7 @@
 {
-  "name": "@trustwallet/wallet-core",
-  "version": "1.0.0",
-  "description": "wallet core wasm and protobuf models",
+  "name": "wallet-core-lite",
+  "version": "0.1.0",
+  "description": "Slim wallet-core WASM (BTC/ETH/SOL only) - signing and address derivation",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -18,14 +18,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/trustwallet/wallet-core.git"
+    "url": "git://github.com/Outblock/wallet-core-lite.git"
   },
   "author": "hewigovens",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/trustwallet/wallet-core/issues"
+    "url": "https://github.com/Outblock/wallet-core-lite/issues"
   },
-  "homepage": "https://github.com/trustwallet/wallet-core#readme",
+  "homepage": "https://github.com/Outblock/wallet-core-lite#readme",
   "files": [
     "dist"
   ],

@@ -10,7 +10,6 @@ describe("HRP", () => {
     const { HRP, describeHRP } = globalThis.core;
 
     assert.equal(describeHRP(HRP.bitcoin), "bc");
-    assert.equal(describeHRP(HRP.binance), "bnb");
 
   });
 });
