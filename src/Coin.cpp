@@ -11,128 +11,18 @@
 #include <map>
 
 // #coin-list# Includes for entry points for coin implementations
-#include "Aeternity/Entry.h"
-#include "Aion/Entry.h"
-#include "Algorand/Entry.h"
-#include "Aptos/Entry.h"
-#include "Binance/Entry.h"
 #include "Bitcoin/Entry.h"
-#include "BitcoinDiamond/Entry.h"
-#include "Cardano/Entry.h"
-#include "Cosmos/Entry.h"
-#include "Decred/Entry.h"
-#include "EOS/Entry.h"
-#include "MultiversX/Entry.h"
 #include "Ethereum/Entry.h"
-#include "Everscale/Entry.h"
-#include "FIO/Entry.h"
-#include "Filecoin/Entry.h"
-#include "Groestlcoin/Entry.h"
-#include "Harmony/Entry.h"
-#include "Icon/Entry.h"
-#include "IOST/Entry.h"
-#include "IoTeX/Entry.h"
-#include "Kusama/Entry.h"
-#include "NEAR/Entry.h"
-#include "NEO/Entry.h"
-#include "NULS/Entry.h"
-#include "Nano/Entry.h"
-#include "Nebulas/Entry.h"
-#include "Nervos/Entry.h"
-#include "Nimiq/Entry.h"
-#include "Oasis/Entry.h"
-#include "Ontology/Entry.h"
-#include "Polkadot/Entry.h"
-#include "XRP/Entry.h"
-#include "Ronin/Entry.h"
 #include "Solana/Entry.h"
-#include "Stellar/Entry.h"
-#include "THORChain/Entry.h"
-#include "Tezos/Entry.h"
-#include "Theta/Entry.h"
-#include "Tron/Entry.h"
-#include "VeChain/Entry.h"
-#include "Verge/Entry.h"
-#include "Waves/Entry.h"
-#include "XRP/Entry.h"
-#include "Zcash/Entry.h"
-#include "Zilliqa/Entry.h"
-#include "Zen/Entry.h"
-#include "Everscale/Entry.h"
-#include "Hedera/Entry.h"
-#include "TheOpenNetwork/Entry.h"
-#include "Sui/Entry.h"
-#include "Greenfield/Entry.h"
-#include "InternetComputer/Entry.h"
-#include "NativeEvmos/Entry.h"
-#include "NativeInjective/Entry.h"
-#include "BitcoinCash/Entry.h"
-#include "Pactus/Entry.h"
-#include "Komodo/Entry.h"
-#include "Polymesh/Entry.h"
 // end_of_coin_includes_marker_do_not_modify
 
 using namespace TW;
 using namespace std;
 
 // #coin-list# Global coin entry dispatcher entries
-Aeternity::Entry aeternityDP;
-Aion::Entry aionDP;
-Algorand::Entry algorandDP;
-Aptos::Entry AptosDP;
-Binance::Entry binanceDP;
 Bitcoin::Entry bitcoinDP;
-Cardano::Entry cardanoDP;
-Cosmos::Entry cosmosDP;
-MultiversX::Entry multiversxDP;
-EOS::Entry eosDP;
 Ethereum::Entry ethereumDP;
-Decred::Entry decredDP;
-Filecoin::Entry filecoinDP;
-FIO::Entry fioDP;
-Groestlcoin::Entry groestlcoinDP;
-Harmony::Entry harmonyDP;
-Icon::Entry iconDP;
-IOST::Entry iostDP;
-IoTeX::Entry iotexDP;
-Kusama::Entry kusamaDP;
-Nano::Entry nanoDP;
-NEAR::Entry nearDP;
-Nebulas::Entry nebulasDP;
-NEO::Entry neoDP;
-Nimiq::Entry nimiqDP;
-NULS::Entry nulsDP;
-Ontology::Entry ontologyDP;
-Oasis::Entry oasisDP;
-Polkadot::Entry polkadotDP;
-Ripple::Entry rippleDP;
-Ronin::Entry roninDP;
 Solana::Entry solanaDP;
-Stellar::Entry stellarDP;
-Tezos::Entry tezosDP;
-Theta::Entry thetaDP;
-THORChain::Entry thorchainDP;
-Tron::Entry tronDP;
-VeChain::Entry vechainDP;
-Verge::Entry vergeDP;
-Waves::Entry wavesDP;
-Zcash::Entry zcashDP;
-Zilliqa::Entry zilliqaDP;
-BitcoinDiamond::Entry bcdDP;
-Zen::Entry zenDP;
-Nervos::Entry NervosDP;
-Everscale::Entry EverscaleDP;
-Hedera::Entry HederaDP;
-TheOpenNetwork::Entry tonDP;
-Sui::Entry SuiDP;
-Greenfield::Entry GreenfieldDP;
-InternetComputer::Entry InternetComputerDP;
-NativeEvmos::Entry NativeEvmosDP;
-NativeInjective::Entry NativeInjectiveDP;
-BitcoinCash::Entry BitcoinCashDP;
-Pactus::Entry PactusDP;
-Komodo::Entry KomodoDP;
-Polymesh::Entry PolymeshDP;
 // end_of_coin_dipatcher_declarations_marker_do_not_modify
 
 CoinEntry* coinDispatcher(TWCoinType coinType) {
@@ -142,62 +32,8 @@ CoinEntry* coinDispatcher(TWCoinType coinType) {
     switch (blockchain) {
         // #coin-list#
         case TWBlockchainBitcoin: entry = &bitcoinDP; break;
-        case TWBlockchainBitcoinDiamond: entry = &bcdDP; break;
         case TWBlockchainEthereum: entry = &ethereumDP; break;
-        case TWBlockchainVechain: entry = &vechainDP; break;
-        case TWBlockchainTron: entry = &tronDP; break;
-        case TWBlockchainIcon: entry = &iconDP; break;
-        case TWBlockchainBinance: entry = &binanceDP; break;
-        case TWBlockchainRipple: entry = &rippleDP; break;
-        case TWBlockchainTezos: entry = &tezosDP; break;
-        case TWBlockchainNimiq: entry = &nimiqDP; break;
-        case TWBlockchainStellar: entry = &stellarDP; break;
-        case TWBlockchainAion: entry = &aionDP; break;
-        case TWBlockchainCosmos: entry = &cosmosDP; break;
-        case TWBlockchainTheta: entry = &thetaDP; break;
-        case TWBlockchainOntology: entry = &ontologyDP; break;
-        case TWBlockchainZilliqa: entry = &zilliqaDP; break;
-        case TWBlockchainIoTeX: entry = &iotexDP; break;
-        case TWBlockchainEOS: entry = &eosDP; break;
-        case TWBlockchainNano: entry = &nanoDP; break;
-        case TWBlockchainNULS: entry = &nulsDP; break;
-        case TWBlockchainWaves: entry = &wavesDP; break;
-        case TWBlockchainAeternity: entry = &aeternityDP; break;
-        case TWBlockchainNebulas: entry = &nebulasDP; break;
-        case TWBlockchainFIO: entry = &fioDP; break;
         case TWBlockchainSolana: entry = &solanaDP; break;
-        case TWBlockchainHarmony: entry = &harmonyDP; break;
-        case TWBlockchainNEAR: entry = &nearDP; break;
-        case TWBlockchainAlgorand: entry = &algorandDP; break;
-        case TWBlockchainPolkadot: entry = &polkadotDP; break;
-        case TWBlockchainCardano: entry = &cardanoDP; break;
-        case TWBlockchainNEO: entry = &neoDP; break;
-        case TWBlockchainFilecoin: entry = &filecoinDP; break;
-        case TWBlockchainMultiversX: entry = &multiversxDP; break;
-        case TWBlockchainOasisNetwork: entry = &oasisDP; break;
-        case TWBlockchainDecred: entry = &decredDP; break;
-        case TWBlockchainGroestlcoin: entry = &groestlcoinDP; break;
-        case TWBlockchainZcash: entry = &zcashDP; break;
-        case TWBlockchainZen: entry = &zenDP; break;
-        case TWBlockchainVerge: entry = &vergeDP; break;
-        case TWBlockchainIOST: entry = &iostDP; break;
-        case TWBlockchainThorchain: entry = &thorchainDP; break;
-        case TWBlockchainRonin: entry = &roninDP; break;
-        case TWBlockchainKusama: entry = &kusamaDP; break;
-        case TWBlockchainNervos: entry = &NervosDP; break;
-        case TWBlockchainEverscale: entry = &EverscaleDP; break;
-        case TWBlockchainAptos: entry = &AptosDP; break;
-        case TWBlockchainHedera: entry = &HederaDP; break;
-        case TWBlockchainTheOpenNetwork: entry = &tonDP; break;
-        case TWBlockchainSui: entry = &SuiDP; break;
-        case TWBlockchainGreenfield: entry = &GreenfieldDP; break;
-        case TWBlockchainInternetComputer: entry = &InternetComputerDP; break;
-        case TWBlockchainNativeEvmos: entry = &NativeEvmosDP; break;
-        case TWBlockchainNativeInjective: entry = &NativeInjectiveDP; break;
-        case TWBlockchainBitcoinCash: entry = &BitcoinCashDP; break;
-        case TWBlockchainPactus: entry = &PactusDP; break;
-        case TWBlockchainKomodo: entry = &KomodoDP; break;
-        case TWBlockchainPolymesh: entry = &PolymeshDP; break;
         // end_of_coin_dipatcher_switch_marker_do_not_modify
 
         default: entry = nullptr; break;

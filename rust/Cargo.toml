@@ -1,38 +1,15 @@
 [workspace]
 resolver = "2"
 members = [
-    "chains/tw_aptos",
-    "chains/tw_binance",
     "chains/tw_bitcoin",
-    "chains/tw_bitcoincash",
-    "chains/tw_cosmos",
-    "chains/tw_decred",
     "chains/tw_ethereum",
-    "chains/tw_greenfield",
-    "chains/tw_groestlcoin",
-    "chains/tw_internet_computer",
-    "chains/tw_komodo",
-    "chains/tw_native_evmos",
-    "chains/tw_native_injective",
-    "chains/tw_pactus",
-    "chains/tw_polkadot",
-    "chains/tw_polymesh",
-    "chains/tw_ripple",
-    "chains/tw_ronin",
     "chains/tw_solana",
-    "chains/tw_sui",
-    "chains/tw_thorchain",
-    "chains/tw_ton",
-    "chains/tw_zcash",
-    "frameworks/tw_substrate",
-    "frameworks/tw_ton_sdk",
     "frameworks/tw_utxo",
     "tw_any_coin",
     "tw_base58_address",
     "tw_bech32_address",
     "tw_coin_entry",
     "tw_coin_registry",
-    "tw_cosmos_sdk",
     "tw_encoding",
     "tw_evm",
     "tw_hash",
@@ -42,8 +19,6 @@ members = [
     "tw_misc",
     "tw_number",
     "tw_proto",
-    "tw_scale",
-    "tw_ss58_address",
     "tw_tests",
     "wallet_core_bin",
     "wallet_core_rs",
@@ -53,6 +28,8 @@ members = [
 strip = true
 codegen-units = 1
 panic = "abort"
+opt-level = "z"
+lto = "thin"
 
 [profile.wasm-test]
 inherits = "release"

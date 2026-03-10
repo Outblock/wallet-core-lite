@@ -4,6 +4,23 @@
 
 file(GLOB wasm_sources src/*.cpp src/generated/*.cpp)
 file(GLOB wasm_headers src/*.h src/generated/*.h)
+
+# Exclude WASM bindings for removed chains
+set(TW_WASM_EXCLUDED_BINDINGS
+    Barz Biz BizPasskeySession
+    Cardano CryptoBox CryptoBoxPublicKey CryptoBoxSecretKey
+    Eip7702 FIOAccount FilecoinAddressConverter FilecoinAddressType
+    FiroAddressType GroestlcoinAddress LiquidStaking NEARAccount
+    NervosAddress StarkExMessageSigner StarkWare
+    StellarMemoType StellarPassphrase StellarVersionByte
+    TezosMessageSigner THORChainSwap TronMessageSigner
+    WalletConnectRequest WebAuthnSolidity
+)
+foreach(binding ${TW_WASM_EXCLUDED_BINDINGS})
+    list(FILTER wasm_sources EXCLUDE REGEX "generated/${binding}\\.cpp")
+    list(FILTER wasm_headers EXCLUDE REGEX "generated/${binding}\\.h")
+endforeach()
+
 set(TARGET_NAME wallet-core)
 set(CMAKE_EXECUTABLE_SUFFIX ".js")
 add_executable(${TARGET_NAME} ${wasm_sources} ${wasm_headers})
@@ -37,6 +54,6 @@ set_target_properties(${TARGET_NAME}
 
 set_target_properties(${TARGET_NAME} 
         PROPERTIES 
-        COMPILE_FLAGS "-O2 -sSTRICT -sUSE_BOOST_HEADERS=1"
-        LINK_FLAGS "--bind --no-entry --closure 1 -O2 -sSTRICT -sASSERTIONS -sMODULARIZE=1 -sALLOW_MEMORY_GROWTH=1 -sDYNAMIC_EXECUTION=0 -s EXPORTED_FUNCTIONS=['_setThrew']"
+        COMPILE_FLAGS "-Oz -sSTRICT -sUSE_BOOST_HEADERS=1 -flto"
+        LINK_FLAGS "--bind --no-entry --closure 1 -Oz -flto -sSTRICT -sMODULARIZE=1 -sALLOW_MEMORY_GROWTH=1 -sDYNAMIC_EXECUTION=0 -sMALLOC=emmalloc -s EXPORTED_FUNCTIONS=['_setThrew']"
 )

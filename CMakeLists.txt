@@ -46,10 +46,49 @@ include(ExternalProject)
 # Dependencies
 include(cmake/Protobuf.cmake)
 
+# Excluded blockchain directories (not needed for slim WASM build)
+# Keep only: Bitcoin, Ethereum, Solana
+# Note: Decred, Groestlcoin, Zcash, Zen, Verge kept because Bitcoin code depends on them
+set(TW_EXCLUDED_CHAINS
+    Aeternity Aion Algorand Aptos Binance BitcoinCash BitcoinDiamond
+    Cardano Cosmos EOS Everscale Filecoin FIO Greenfield
+    Harmony Hedera Icon InternetComputer IOST IoTeX
+    Komodo Kusama LiquidStaking Move MultiversX Nano NativeEvmos
+    NativeInjective NEAR Nebulas NEO Nervos Nimiq NULS Oasis Ontology
+    Pactus Polkadot Polymesh Ronin Stellar Sui Tezos
+    TheOpenNetwork Theta THORChain Tron VeChain Waves XRP Zilliqa
+)
+
+# Build exclude regex from the list
+set(TW_EXCLUDE_REGEX "")
+foreach(chain ${TW_EXCLUDED_CHAINS})
+    if(TW_EXCLUDE_REGEX)
+        set(TW_EXCLUDE_REGEX "${TW_EXCLUDE_REGEX}|")
+    endif()
+    set(TW_EXCLUDE_REGEX "${TW_EXCLUDE_REGEX}src/${chain}/")
+endforeach()
+
+# Interface files referencing removed chains
+set(TW_EXCLUDED_INTERFACES
+    TWCardano TWFilecoinAddressConverter TWFIOAccount TWGroestlcoinAddress
+    TWNEARAccount TWNervosAddress TWTezosMessageSigner TWTronMessageSigner
+    TWStarkExMessageSigner TWStarkWare
+)
+
+macro(tw_filter_excluded_chains source_list)
+    foreach(chain ${TW_EXCLUDED_CHAINS})
+        list(FILTER ${source_list} EXCLUDE REGEX "src/${chain}/")
+    endforeach()
+    foreach(iface ${TW_EXCLUDED_INTERFACES})
+        list(FILTER ${source_list} EXCLUDE REGEX "interface/${iface}\\.cpp")
+    endforeach()
+endmacro()
+
 # Source files
 if (${ANDROID})
     message("Configuring for Android JNI")
     file(GLOB_RECURSE core_sources src/*.c src/*.cc src/*.cpp src/*.h jni/cpp/*.cpp jni/cpp/*.h)
+    tw_filter_excluded_chains(core_sources)
     if (${KOTLIN})
         file(GLOB_RECURSE specific_sources
                 jni/kotlin/*.h
@@ -76,6 +115,7 @@ if (${ANDROID})
 elseif (${TW_COMPILE_JAVA})
     message("Configuring for JNI")
     file(GLOB_RECURSE core_sources src/*.c src/*.cc src/*.cpp src/*.h jni/cpp/*.cpp jni/cpp/*.h)
+    tw_filter_excluded_chains(core_sources)
     if (${TW_COMPILE_KOTLIN})
         file(GLOB_RECURSE specific_sources
                 jni/kotlin/*.h
@@ -94,11 +134,13 @@ elseif (${TW_COMPILE_JAVA})
 elseif (${FLUTTER})
     message("Configuring for Flutter")
     file(GLOB_RECURSE sources src/*.c src/*.cc src/*.cpp src/*.h)
+    tw_filter_excluded_chains(sources)
     add_library(TrustWalletCore SHARED ${sources} ${PROTO_SRCS} ${PROTO_HDRS})
     target_link_libraries(TrustWalletCore PUBLIC ${WALLET_CORE_BINDGEN} ${PROJECT_NAME}_INTERFACE PRIVATE TrezorCrypto protobuf Boost::boost)
 else ()
     message("Configuring standalone")
     file(GLOB_RECURSE sources src/*.c src/*.cc src/*.cpp src/*.h)
+    tw_filter_excluded_chains(sources)
     add_library(TrustWalletCore STATIC ${sources} ${PROTO_SRCS} ${PROTO_HDRS})
     target_link_libraries(TrustWalletCore PUBLIC ${WALLET_CORE_BINDGEN} ${PROJECT_NAME}_INTERFACE PRIVATE TrezorCrypto protobuf Boost::boost)
 endif ()

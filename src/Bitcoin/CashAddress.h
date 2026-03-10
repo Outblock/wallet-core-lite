@@ -8,15 +8,14 @@
 #include "Data.h"
 #include "../PublicKey.h"
 
-#include <TrustWalletCore/TWHRP.h>
-
 #include <cstdint>
 #include <string>
 
 namespace TW::Bitcoin {
 
-inline const std::string gBitcoinCashHrp{HRP_BITCOINCASH};
-inline const std::string gECashHrp{HRP_ECASH};
+// Hardcoded HRP values (no longer in registry)
+inline const std::string gBitcoinCashHrp{"bitcoincash"};
+inline const std::string gECashHrp{"ecash"};
 
 class CashAddress {
 public:
