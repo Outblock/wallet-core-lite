@@ -33,7 +33,7 @@ utils = [
 ]
 
 [dependencies]
-bitreader = "0.3.8"
+bitreader = "0.3.11"
 tw_any_coin = { path = "../tw_any_coin", optional = true }
 tw_bitcoin = { path = "../chains/tw_bitcoin", optional = true }
 tw_coin_registry = { path = "../tw_coin_registry", optional = true }
@@ -48,4 +48,4 @@ tw_macros = { path = "../tw_macros" }
 tw_misc = { path = "../tw_misc" }
 tw_proto = { path = "../tw_proto", optional = true }
 tw_solana = { path = "../chains/tw_solana", optional = true }
-uuid = { version = "1.7", features = ["v4"], optional = true }
+uuid = { version = "1.23", features = ["v4"], optional = true }
